@@ -1,11 +1,9 @@
-# Virtual Pokéwalker: setup and troubleshooting
+# Virtual Pokéwalker ROM setup and troubleshooting
 
 SD Transporter • Updated 5 November 2026 • Main v1.5.1 builds
 
 This guide covers the virtual Pokéwalker used with HeartGold/SoulSilver ROMs,
-the console companion apps, and Android/iPhone handoffs. The separate
-real-cartridge development branch is covered at the end. It has not yet had a
-physical cartridge send/return round trip verified.
+the console companion apps, and Android/iPhone handoffs.
 
 If a Pokémon has just disappeared, go directly to **Section 7**. Preserve the
 current files before reinstalling, starting another stroll or resetting data.
@@ -16,8 +14,6 @@ current files before reinstalling, starting another stroll or resetting data.
 | --- | --- | --- |
 | 3DS or DSi using a ROM | Console SD/microSD | Launch the console-SD TWiLight installation and use the modified Nightly bootstrap. |
 | DS/DS Lite using an R4 or other flashcart | Flashcart microSD | Flashcart menu → TWiLight → HGSS through the modified Nightly bootstrap. |
-| DSpico on DSi/3DS | Console SD for the baseline setup in this guide | The Pico can launch TWiLight, but the loaded menu, selected storage and available SD access still matter. See Section 9. |
-| Real HGSS cartridge on DSi/3DS | Real cartridge plus a walker on console SD | Requires the separate cartridge launcher; the normal Slot-1 launch does not install the virtual walker patch. See Section 12. |
 
 The normal ROM setup uses two separate components: the patched TWiLight menu
 provides the option, and the modified bootstrap installs the in-game protocol.
@@ -82,9 +78,7 @@ base menu, reapply a compatible project overlay afterward.
 5. Check for any per-game bootstrap override and choose Nightly or the global
    default. The patched menu also forces the custom Nightly route when its
    virtual walker option is active; a stock menu does not provide that routing.
-6. Launch HGSS normally. Leave ordinary HGSS run-mode settings at their normal
-   default; the ROM is a DS game. Do not confuse this with the separate cartridge
-   launcher, which itself must start in DSi mode.
+6. Launch HGSS normally with its default run mode.
 
 For the usual save-folder layout:
 
@@ -148,10 +142,7 @@ Check these in order:
    file. Replacing `dsimenu.srldr` does not update the R4 or Acekard theme.
 3. Check which TWiLight installation actually started. A console SD and a
    flashcart can each contain their own `_nds/TWiLightMenu` folder.
-4. On DSi/3DS, try the console-SD installation and browse the ROM there as a
-   baseline. The current code treats console-SD and flashcart-backed launches
-   differently; a DSi-featured flashcart route is not automatically equivalent
-   to the DS-mode flashcart route.
+4. On DSi/3DS, try the console-SD installation and browse the ROM there.
 5. If the option vanished after an updater ran, reapply the compatible patched
    menu files.
 
@@ -179,8 +170,9 @@ patch or bypass an unsupported storage route.
 1. Press/hold SELECT **after entering the game's connection screen**.
 2. Check that `nds-bootstrap-nightly.nds` is our modified build. An unrelated
    upstream Nightly with the same filename does not contain this project's patch.
-3. Confirm that the game went through nds-bootstrap rather than a flashcart
-   kernel, Pico Loader or an external forwarder that bypassed the patched menu.
+3. Launch the game from the patched TWiLight menu through nds-bootstrap. Check
+   the Game Loader setting if you started the game from a flashcart kernel or
+   forwarder.
 4. Keep the game, its save and walker on the same supported filesystem. The
    launcher refuses a split game/save-device arrangement for this feature.
 5. Check for a phone lease. A checked-out walker is deliberately unavailable
@@ -329,34 +321,7 @@ active `.walker` existed, whether only `.tmp`/`.bak` remained, the exact exit
 method and any save error. Repeatedly catching new rewards can overwrite useful
 older recovery evidence.
 
-## 9. DSpico, BOOT.NDS and BOOT_ALT.NDS
-
-The two supplied launchers have identical ARM9 launcher code, but BOOT_ALT has
-a DSi-enhanced header and a different ARM7 build. Their filenames alone do not
-tell you which menu installation or storage selection will be used.
-
-For the console-SD setup:
-
-1. Install the complete menu and our patched overlay on the DSi/3DS SD card.
-2. Put the ROM, save and walker on that console SD card.
-3. If using the prepared Pico DSi-mode package, its `Console-SD` contents go on
-   the console SD; `Pico-microSD/BOOT_ALT.NDS` goes on the Pico card.
-4. The console-SD `/_nds/primary` marker asks the upstream Pico/flashcart
-   launcher to select the console-SD menu when that SD is accessible.
-5. Once in TWiLight, confirm that you are browsing the console SD and use the
-   modified Nightly bootstrap. An existing setting can still remember another
-   browser device.
-
-The marker cannot unlock SD hardware access. If the console SD is unavailable
-from that Pico boot environment, launch TWiLight through the console's normal
-homebrew entry point instead. Pico-to-console SD routing remains a hardware
-verification item; the package is not proof it works on every firmware setup.
-
-Do not assume hiding and execution are the same issue. Manually unhiding an
-option or setting an INI value does not add a storage backend. The working
-DS-mode flashcart path and the DSi-featured flashcart path are distinct.
-
-## 10. Phone handoff or Wi-Fi problems
+## 9. Phone handoff or Wi-Fi problems
 
 ### Normal handoff
 
@@ -409,7 +374,7 @@ that is not by itself a missing-file error.
   It still requires the correct destination game under `/roms`. Do not create a
   new stroll or new active file over a phone-owned Pokémon just to enable sync.
 
-## 11. Steps or watts do not look right
+## 10. Steps or watts do not look right
 
 - The default timer rate is **one step every ten seconds**. A full group of
   twenty credited steps normally earns one watt; a partly completed cycle can
@@ -430,37 +395,12 @@ If the issue persists, record the exact app/build, step source, timer rate,
 starting/ending step and watt counters, sleep/exit behavior, and whether any
 activities or reward events occurred.
 
-## 12. Separate real-cartridge launcher
-
-The normal main build does not install the virtual walker when simply opening
-a real HGSS cartridge through TWiLight's Slot-1 option.
-
-The separate local branch `feature/real-cartridge-pokewalker` provides
-`Virtual-Pokewalker-Cartridge.nds`. It targets DSi and 3DS with a real HGSS
-cartridge in Slot-1 and the walker on the console's FAT32 SD card. It is a
-standalone program, not a replacement for the main ROM loaders.
-
-Launch that program in DSi mode from the console-SD TWiLight installation. Its
-default file is:
-
-```text
-/roms/nds/saves/Cartridge-<game code>-<header CRC>.walker
-```
-
-The filename identifies a game/header version, not a unique physical cartridge.
-Two identical-edition cartridges can share that path. Follow its included
-README and check the displayed partner/trainer before using it.
-
-**Physical cartridge communication and cartridge-save round trips remain
-unverified.** Software build and hook checks are not a substitute for those
-tests. Keep an independent cartridge-save backup before initial testing.
-
-## 13. Information to include in a support report
+## 11. Information to include in a support report
 
 Provide:
 
-- Console model, flashcart/Pico model if applicable, and boot entry used.
-- Whether the game is a ROM or a real cartridge; game language/revision if known.
+- Console model, flashcart model if applicable, and how you started TWiLight.
+- HGSS ROM language and revision, if known.
 - The project package/build and companion format: NDS, 3DS CIA/3DSX, Android or iPhone.
 - Active TWiLight theme, selected storage, loader choice and Nightly setting.
 - Exact sequence, screen and message: send, companion save, phone receive/return,
