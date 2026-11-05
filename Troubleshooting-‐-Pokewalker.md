@@ -232,9 +232,9 @@ repair missing Pokémon data by itself.
 
 **Stop new transfers and preserve the current files first.**
 
-1. Do not start another stroll, reset Pokéwalker data, force-unlock repeatedly,
-   delete profiles, or reinstall an app holding the only remaining copy.
-2. If an app still shows the Pokémon in memory, keep it open. Retry its save or
+1. Do not start another stroll, in the companion app, force-unlock it,
+   restore a backup walker profile, or recover the walker from a device holding the only remaining copy.
+2. If the app still shows the Pokémon in memory, keep it open. Retry it's save or
    use its explicit recovery/export controls before closing it.
 3. Copy the affected save folder and `transfers/backups` folder to a PC. Keep
    every neighbouring file that exists, including:
