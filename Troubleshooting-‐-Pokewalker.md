@@ -1,39 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Virtual Pokéwalker ROM setup and troubleshooting</h1>
-<p>SD Transporter • Updated 6 November 2026 • v1.6.1</p>
-<p>This guide covers the virtual Pokéwalker used with HeartGold/SoulSilver ROMs
-and real cartridges, the console companion apps, and Android/iPhone handoffs.</p>
-<p>If a Pokémon has just disappeared, go directly to <strong>Section 8</strong>. Preserve the
-current files before reinstalling, starting another stroll or resetting data.</p>
-<h2>1. Choose the correct setup</h2>
-<p>The v1.6.1 release has one folder per setup. Open only the one that matches
-your console, then follow its <code>README.txt</code>.</p>
-
-Release folder | Where the game, save and walker live | How you start it
--- | -- | --
-DS or DS Lite - flashcart | Flashcart microSD | Flashcart menu → BOOT.NDS → TWiLight → HGSS
-DSi - flashcart | Flashcart microSD | Flashcart menu → BOOT.NDS → TWiLight → HGSS
-3DS - flashcart | Flashcart microSD | HOME Menu → flashcart → BOOT.NDS → TWiLight → HGSS
-DSi - custom firmware | Console SD card | Unlaunch → TWiLight → HGSS
-3DS - custom firmware | Console SD card | HOME Menu → TWiLight Menu++ → HGSS
-
-
-<p>v1.6.1 no longer writes <code>pokewalker-status.txt</code> or forces bootstrap logging on
-DS flashcarts; those were development diagnostics. To get <code>/NDSBTSRP.LOG</code>,
-turn on logging in TWiLight's nds-bootstrap settings.</p>
-<p>Some logs are only written in certain modes or after an error, so a missing
-log doesn't prove the patch never loaded. Don't include Wi-Fi passwords,
-signing keys or complete game ROMs in a public report.</p>
-<h2>References</h2>
-<p>Project behaviour and recovery controls were checked against the v1.6.1 source
-on 6 November 2026. Patch restrictions and features in this guide belong to SD
-Transporter, not stock TWiLight Menu++.</p>
-<p><a href="https://github.com/Shinygati/SD-Transporter">SD Transporter project</a> ·
-<a href="https://github.com/DS-Homebrew/TWiLightMenu">TWiLight Menu++</a> ·
-<a href="https://github.com/DS-Homebrew/nds-bootstrap">nds-bootstrap</a></p></body></html><!--EndFragment-->
-</body>
-</html># Virtual Pokéwalker ROM setup and troubleshooting
+# Virtual Pokéwalker ROM setup and troubleshooting
 
 SD Transporter • Updated 6 November 2026 • v1.6.1
 
@@ -618,6 +583,6 @@ Project behaviour and recovery controls were checked against the v1.6.1 source
 on 6 November 2026. Patch restrictions and features in this guide belong to SD
 Transporter, not stock TWiLight Menu++.
 
-[[SD Transporter project](https://github.com/Shinygati/SD-Transporter)](https://github.com/Shinygati/SD-Transporter) ·
-[[TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu)](https://github.com/DS-Homebrew/TWiLightMenu) ·
-[[nds-bootstrap](https://github.com/DS-Homebrew/nds-bootstrap)](https://github.com/DS-Homebrew/nds-bootstrap)
+[SD Transporter project](https://github.com/Shinygati/SD-Transporter) ·
+[TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu) ·
+[nds-bootstrap](https://github.com/DS-Homebrew/nds-bootstrap)
