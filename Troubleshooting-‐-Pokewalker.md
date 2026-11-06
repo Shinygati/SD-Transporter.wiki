@@ -201,9 +201,14 @@ until the link starts.
 After a wipe, HGSS treats the walker as new and will offer to register it
 again. HGSS also has its own Pokéwalker reset options, separate from this one.
 
-**If you pressed it by accident:** stop. Don't connect again or start a new
-stroll. Before each launch, SD Transporter saves a copy of the walker as it
-was:
+**If you pressed it by accident while a Pokémon was out on a stroll:** close
+the game and start it again from TWiLight. When the game launches, SD
+Transporter sees that your save has a Pokémon out but the walker is empty, and
+puts the walker back automatically (Section 8, "Automatic repair").
+
+**If nothing was out, or the automatic repair didn't apply:** stop. Don't
+connect again or start a new stroll. Before each launch, SD Transporter saves a
+copy of the walker as it was:
 
 ```text
 roms/nds/saves/transfers/backups/<game>.walker.prelaunch-XXXXXXXX.bak
@@ -267,6 +272,18 @@ missing patch or get around an unsupported storage setup.
 7. For a ROM hack, compare with an unmodified HGSS dump. Changed IR routines
    can stop the patch from finding them; not every hack will work.
 
+### "There is already a Pokémon on the Pokéwalker"
+
+HGSS keeps its own note in the save of which Pokémon is out on a stroll. This
+message means the walker has a Pokémon that the save doesn't think was sent,
+usually because a send got onto the walker but the game didn't finish saving.
+Your Pokémon is still in your party or PC.
+
+Close the game and start it again from TWiLight. The automatic repair
+(Section 8) sees the leftover copy on the walker and removes it, and you can
+send a Pokémon again. If you'd walked that leftover copy in a companion app,
+that progress can't be brought into the game, because the game never sent it.
+
 An active `.walker` is exactly **65,536 bytes**. A blank file created before
 first registration isn't the same as a registered walker with a Pokémon in
 it. Never cut down or pad an existing file to force it to load.
@@ -315,9 +332,9 @@ walker patch is active.
 ### The transfer animation briefly pauses
 
 SD reads and verified writes can cause a pause. Let communication and saving
-finish rather than resetting straight away. At the end of a session, v1.6.1
-writes all remaining walker changes at once, so a short pause just before
-HGSS says the connection is complete is normal.
+finish rather than resetting straight away. The walker saves its changes as
+soon as the connection ends, while HGSS is saving the game, so a short pause
+around then is normal.
 
 A freeze that doesn't clear still needs looking into. Write down the screen,
 whether music or animation keeps going, whether it happened before or after
@@ -379,13 +396,41 @@ transfers/backups/...
 7. Use the recovery controls below. Don't just rename backups into active
    files or delete ownership records to get past a lock.
 
-**What changed in v1.6.1:** earlier builds had a timing problem on DSi/3DS. If
-HGSS repeated its "connection complete" message while the walker was still
-writing to the SD card, the repeat was ignored. The game could then give up
-on a return after the Pokémon had already left the walker, so it ended up in
-neither place. v1.6.1 answers the repeated message and finishes writing much
-sooner. If you lost a Pokémon this way on an older build, the `prelaunch`
-snapshot from before that session still has it.
+**What changed in v1.6.1:** builds from v1.5.1 had a timing problem on
+DSi/3DS. The walker waited until all its changes were saved to the SD card
+before telling HGSS the connection was complete. On a slower card that could
+take longer than HGSS is willing to wait, so the game gave up on a return
+after the Pokémon had already left the walker. The Pokémon ended up in
+neither place, and the game then said "a Pokémon is already on the
+Pokéwalker" because its own save still thought it was out on a stroll.
+v1.6.1 replies to the game straight away and saves right after. If you lost
+a Pokémon this way on an older build, the `prelaunch` snapshot from before
+that session still has it.
+
+### Automatic repair at launch
+
+From v1.6.1, every time HGSS is launched with the virtual Pokéwalker, SD
+Transporter first compares the walker with your save:
+
+| Your save says | The walker has | What it does |
+| --- | --- | --- |
+| a Pokémon is out | that Pokémon | nothing to fix; keeps a "last good" copy |
+| nothing is out | nothing | nothing to fix; keeps a "last good" copy |
+| nothing is out | a Pokémon | removes the leftover copy (the game already has that Pokémon) |
+| a Pokémon is out | nothing, or a wiped walker | puts the walker back from the "last good" copy, or the newest matching pre-launch backup |
+
+The "last good" copy is `Game.walker.lastgood`, next to the walker. Only the
+launcher uses it; the companion apps don't show it. Leave it there.
+
+It only acts when the walker and save belong to the same trainer (Trainer ID
+and Secret ID), never touches a walker that's out on a phone, and leaves
+partners that joined an empty walker under older versions alone. The walker
+as it was before any repair is always in `transfers/backups` as a pre-launch
+snapshot. When it does repair something, it writes
+`/_nds/nds-bootstrap/pokewalker-repair.txt` saying what it did.
+
+This covers ROMs. The real-cartridge launcher can't read the cartridge's save
+before launch, so it doesn't repair automatically.
 
 ### Recover a missing active file
 
@@ -563,6 +608,7 @@ Useful logs, **if present**, on the relevant card:
 | File | Purpose |
 | --- | --- |
 | `/_nds/nds-bootstrap/pokewalker-error.txt` | Why the walker wasn't connected |
+| `/_nds/nds-bootstrap/pokewalker-repair.txt` | What the automatic repair changed, if anything |
 | `/NDSBTSRP.LOG` | Bootstrap log, when logging is turned on |
 | `/data/pokewalker/save-error.log` | NDS companion save errors |
 | `/data/pokewalker/sync-error.log` | NDS companion sync errors |
