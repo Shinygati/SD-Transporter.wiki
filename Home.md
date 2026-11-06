@@ -13,7 +13,7 @@ version of TWiLight Menu++ and nds-bootstrap.
 - **Poké Transfer without a DS cartridge.** Move Pokémon from your Gen 4 save
   up to Black, White, Black 2 or White 2.
 
-The current version is **v1.6.1**.
+The current version is **v1.6.2**.
 
 ---
 
@@ -21,7 +21,7 @@ The current version is **v1.6.1**.
 
 1. **Download** the latest release from the
    [Releases page](https://github.com/Shinygati/SD-Transporter/releases).
-   You want `SD-Transporter-v1.6.1.zip`.
+   You want `SD-Transporter-v1.6.2.zip`.
 2. **Unzip it** and open `START HERE.txt`. It helps you work out which setup
    you have:
 
@@ -39,11 +39,13 @@ The current version is **v1.6.1**.
 5. **Turn on the Pokéwalker for your game:** in TWiLight, highlight HeartGold
    or SoulSilver, press **Y**, set **Bootstrap:** to **Nightly**, and turn
    **Virtual Pokewalker** on.
-6. **Connect in the game:** use HGSS's normal Pokéwalker menu, and hold
-   **SELECT** when it's searching for the walker.
+6. **Connect in the game:** use HGSS's normal Pokéwalker menu, and press
+   **SELECT** once when it's searching for the walker, like the button on a
+   real Pokéwalker. Don't hold it down.
 
-> **Don't press SELECT and LEFT together on the search screen.** That resets
-> the virtual walker to a brand-new one. If it happens by accident, see
+> **Don't hold SELECT and LEFT together on the search screen.** Holding both
+> for about two seconds resets the virtual walker to a brand-new one. If it
+> happens by accident, see
 > [Troubleshooting](https://github.com/Shinygati/SD-Transporter/wiki/Troubleshooting-%E2%80%90-Pokewalker),
 > Section 4.
 
