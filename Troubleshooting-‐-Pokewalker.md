@@ -1,6 +1,6 @@
 # Virtual Pokéwalker ROM setup and troubleshooting
 
-SD Transporter • Updated 6 November 2026 • v1.6.1
+SD Transporter • Updated 6 November 2026 • v1.6.2
 
 This guide covers the virtual Pokéwalker used with HeartGold/SoulSilver ROMs
 and real cartridges, the console companion apps, and Android/iPhone handoffs.
@@ -10,7 +10,7 @@ current files before reinstalling, starting another stroll or resetting data.
 
 ## 1. Choose the correct setup
 
-The v1.6.1 release has one folder per setup. Open only the one that matches
+The v1.6.2 release has one folder per setup. Open only the one that matches
 your console, then follow its `README.txt`.
 
 | Release folder | Where the game, save and walker live | How you start it |
@@ -109,7 +109,7 @@ stroll is active.
 
 - **3DS:** run `3ds/pokewalker3ds/pokewalker3ds.3dsx` from the Homebrew
   Launcher. It can count real steps with the 3DS pedometer. (A CIA isn't
-  included in v1.6.1.)
+  included in v1.6.2.)
 - **DS/DSi/3DS:** run `roms/nds/Pokewalker-NDS.nds` from TWiLight, with
   working SD/DLDI access.
 - **Android/iPhone:** install the matching phone build and use console Wi-Fi
@@ -141,8 +141,9 @@ edition share one walker file. Check the trainer shown before launching.
 
 1. In HGSS, open its normal Pokéwalker menu and choose the send or connection
    option you want.
-2. On the actual connection/search screen, hold **SELECT** to switch on the
-   virtual walker. **SELECT on its own.** See Section 4 before pressing any
+2. On the actual connection/search screen, press **SELECT** once to switch
+   on the virtual walker, like the button on a real Pokéwalker. A quick
+   press is enough. **SELECT on its own.** See Section 4 before pressing any
    other button with it.
 3. Wait for the exchange, the transfer animation and the game's own saving to
    finish.
@@ -160,7 +161,7 @@ prevent power-off or an external reset.
 
 To return: if the phone has the Pokémon, return it to the console first. Save
 and exit the console companion, then use HGSS's **Return from a Stroll** or
-**Receive a Gift** as appropriate. Hold SELECT during the connection search
+**Receive a Gift** as appropriate. Press SELECT during the connection search
 and wait for HGSS to finish saving. Keep the same HGSS save and walker pairing.
 
 An empty walker (no partner) still earns steps and watts in the companion, but
@@ -172,12 +173,13 @@ Pokémon no longer joins an empty walker (see Section 7).
 The virtual walker has a built-in reset, the same as taking the battery out
 of a real Pokéwalker and starting over.
 
-**How it works:** while HGSS is on its connection/search screen, press
-**SELECT and LEFT together**. The virtual walker is immediately wiped back to
-a brand-new, unregistered walker, the same as deleting the `.walker` file.
-That includes the trainer registration, the partner, caught Pokémon, items,
-watts and step history. It happens once per press; holding the buttons down
-doesn't keep wiping. The wiped walker is written to the `.walker` file just
+**How it works:** while HGSS is on its connection/search screen, **hold
+SELECT and LEFT together for about two seconds**. The virtual walker is then
+wiped back to a brand-new, unregistered walker, the same as deleting the
+`.walker` file. That includes the trainer registration, the partner, caught
+Pokémon, items, watts and step history. From v1.6.2 a quick or accidental
+press of both buttons does nothing, and keeping them held after the wipe
+doesn't wipe again. The wiped walker is written to the `.walker` file just
 like any other change.
 
 **When to use it:**
@@ -194,9 +196,8 @@ like any other change.
   from the walker, and HGSS won't get it back.
 
 The wipe only listens while HGSS is searching and the walker isn't linked yet,
-so pressing LEFT during normal gameplay is safe. Be careful on the search
-screen, though: if you're holding SELECT to connect, don't touch the D-pad
-until the link starts.
+so pressing LEFT during normal gameplay is safe, and it can't happen once a
+connection has started.
 
 After a wipe, HGSS treats the walker as new and will offer to register it
 again. HGSS also has its own Pokéwalker reset options, separate from this one.
@@ -255,7 +256,10 @@ missing patch or get around an unsupported storage setup.
 
 ## 6. The option is on, but HGSS keeps searching
 
-1. Press and hold SELECT **after reaching the game's connection screen**.
+1. Press SELECT **after reaching the game's connection screen**. Each
+   connection needs its own press. The walker stays quiet for a moment
+   after each transfer so the game can finish saving, so wait a second or
+   two before connecting again.
 2. Check that `nds-bootstrap-nightly.nds` is the SD Transporter build. An
    upstream Nightly with the same filename doesn't contain the walker.
 3. Launch the game from the patched TWiLight menu through nds-bootstrap. Check
@@ -272,12 +276,36 @@ missing patch or get around an unsupported storage setup.
 7. For a ROM hack, compare with an unmodified HGSS dump. Changed IR routines
    can stop the patch from finding them; not every hack will work.
 
+### "This Pokéwalker has not been registered"
+
+The walker has lost its pairing with your game. The usual cause is a pairing
+that got cut off part way: when HGSS registers a walker, it first resets it
+(which clears the old registration) and then writes your trainer details. If
+the connection drops in between, the walker is left unregistered.
+
+From v1.6.2, close the game and start it again from TWiLight. If your save has
+no Pokémon out and an earlier copy of this walker was registered to the same
+trainer, the automatic repair (Section 8) puts that registered walker back,
+with its steps and watts. Then connect as normal.
+
+If the message comes back after a restart, there was no registered copy to
+restore (for example a brand-new walker, or one you wiped on purpose with
+SELECT + LEFT). Pair it again from HGSS's Pokéwalker menu, and don't press
+anything or move the console until the game says it's finished.
+
 ### "There is already a Pokémon on the Pokéwalker"
 
 HGSS keeps its own note in the save of which Pokémon is out on a stroll. This
 message means the walker has a Pokémon that the save doesn't think was sent,
 usually because a send got onto the walker but the game didn't finish saving.
 Your Pokémon is still in your party or PC.
+
+Before v1.6.1 the usual cause was holding SELECT down through a transfer:
+the walker started announcing itself again the instant the transfer ended,
+while HGSS was still closing the connection, and the game gave up without
+saving. Just press SELECT; don't hold it. From v1.6.1 holding it is safe
+too: the walker ignores SELECT until it's released and pressed again, and
+stays quiet for a moment after every transfer.
 
 Close the game and start it again from TWiLight. The automatic repair
 (Section 8) sees the leftover copy on the walker and removes it, and you can
@@ -418,6 +446,7 @@ Transporter first compares the walker with your save:
 | nothing is out | nothing | nothing to fix; keeps a "last good" copy |
 | nothing is out | a Pokémon | removes the leftover copy (the game already has that Pokémon) |
 | a Pokémon is out | nothing, or a wiped walker | puts the walker back from the "last good" copy, or the newest matching pre-launch backup |
+| nothing is out | lost its registration (v1.6.2) | puts back the last copy registered to you, from the "last good" copy or a pre-launch backup, with any leftover stroll ended. A walker you wiped on purpose, or a `.walker` file you deleted, is left as new. |
 
 The "last good" copy is `Game.walker.lastgood`, next to the walker. Only the
 launcher uses it; the companion apps don't show it. Leave it there.
@@ -625,7 +654,7 @@ signing keys or complete game ROMs in a public report.
 
 ## References
 
-Project behaviour and recovery controls were checked against the v1.6.1 source
+Project behaviour and recovery controls were checked against the v1.6.2 source
 on 6 November 2026. Patch restrictions and features in this guide belong to SD
 Transporter, not stock TWiLight Menu++.
 
