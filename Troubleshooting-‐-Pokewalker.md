@@ -1,50 +1,87 @@
-# Virtual Pokéwalker ROM setup and troubleshooting
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Virtual Pokéwalker ROM setup and troubleshooting</h1>
+<p>SD Transporter • Updated 6 November 2026 • v1.6.1</p>
+<p>This guide covers the virtual Pokéwalker used with HeartGold/SoulSilver ROMs
+and real cartridges, the console companion apps, and Android/iPhone handoffs.</p>
+<p>If a Pokémon has just disappeared, go directly to <strong>Section 8</strong>. Preserve the
+current files before reinstalling, starting another stroll or resetting data.</p>
+<h2>1. Choose the correct setup</h2>
+<p>The v1.6.1 release has one folder per setup. Open only the one that matches
+your console, then follow its <code>README.txt</code>.</p>
 
-SD Transporter • Updated 5 November 2026 • Main v1.5.1 builds
+Release folder | Where the game, save and walker live | How you start it
+-- | -- | --
+DS or DS Lite - flashcart | Flashcart microSD | Flashcart menu → BOOT.NDS → TWiLight → HGSS
+DSi - flashcart | Flashcart microSD | Flashcart menu → BOOT.NDS → TWiLight → HGSS
+3DS - flashcart | Flashcart microSD | HOME Menu → flashcart → BOOT.NDS → TWiLight → HGSS
+DSi - custom firmware | Console SD card | Unlaunch → TWiLight → HGSS
+3DS - custom firmware | Console SD card | HOME Menu → TWiLight Menu++ → HGSS
 
-This guide covers the virtual Pokéwalker used with HeartGold/SoulSilver ROMs,
-the console companion apps, and Android/iPhone handoffs.
 
-If a Pokémon has just disappeared, go directly to **Section 7**. Preserve the
+<p>v1.6.1 no longer writes <code>pokewalker-status.txt</code> or forces bootstrap logging on
+DS flashcarts; those were development diagnostics. To get <code>/NDSBTSRP.LOG</code>,
+turn on logging in TWiLight's nds-bootstrap settings.</p>
+<p>Some logs are only written in certain modes or after an error, so a missing
+log doesn't prove the patch never loaded. Don't include Wi-Fi passwords,
+signing keys or complete game ROMs in a public report.</p>
+<h2>References</h2>
+<p>Project behaviour and recovery controls were checked against the v1.6.1 source
+on 6 November 2026. Patch restrictions and features in this guide belong to SD
+Transporter, not stock TWiLight Menu++.</p>
+<p><a href="https://github.com/Shinygati/SD-Transporter">SD Transporter project</a> ·
+<a href="https://github.com/DS-Homebrew/TWiLightMenu">TWiLight Menu++</a> ·
+<a href="https://github.com/DS-Homebrew/nds-bootstrap">nds-bootstrap</a></p></body></html><!--EndFragment-->
+</body>
+</html># Virtual Pokéwalker ROM setup and troubleshooting
+
+SD Transporter • Updated 6 November 2026 • v1.6.1
+
+This guide covers the virtual Pokéwalker used with HeartGold/SoulSilver ROMs
+and real cartridges, the console companion apps, and Android/iPhone handoffs.
+
+If a Pokémon has just disappeared, go directly to **Section 8**. Preserve the
 current files before reinstalling, starting another stroll or resetting data.
 
 ## 1. Choose the correct setup
 
-| Setup | Where to put the game, save and walker | Recommended starting point |
-| --- | --- | --- |
-| 3DS or DSi using a ROM | Console SD/microSD | Launch the console-SD TWiLight installation and use the modified Nightly bootstrap. |
-| DS/DS Lite using an R4 or other flashcart | Flashcart microSD | Flashcart menu → TWiLight → HGSS through the modified Nightly bootstrap. |
+The v1.6.1 release has one folder per setup. Open only the one that matches
+your console, then follow its `README.txt`.
 
-The normal ROM setup uses two separate components: the patched TWiLight menu
-provides the option, and the modified bootstrap installs the in-game protocol.
-Installing only one of them is insufficient.
+| Release folder | Where the game, save and walker live | How you start it |
+| --- | --- | --- |
+| `DS or DS Lite - flashcart` | Flashcart microSD | Flashcart menu → `BOOT.NDS` → TWiLight → HGSS |
+| `DSi - flashcart` | Flashcart microSD | Flashcart menu → `BOOT.NDS` → TWiLight → HGSS |
+| `3DS - flashcart` | Flashcart microSD | HOME Menu → flashcart → `BOOT.NDS` → TWiLight → HGSS |
+| `DSi - custom firmware` | Console SD card | Unlaunch → TWiLight → HGSS |
+| `3DS - custom firmware` | Console SD card | HOME Menu → TWiLight Menu++ → HGSS |
+
+The ROM setup needs two parts working together: the patched TWiLight menu
+provides the **Virtual Pokewalker** option, and the modified Nightly bootstrap
+puts the walker into the game. Installing only one of them doesn't work.
+
+The virtual Slot-1 and Slot-2 options (Pal Park and Poké Transfer) only work
+for games on the console's own SD card, so they only appear on the two custom
+firmware setups.
 
 ## 2. Set up TWiLight Menu++ correctly
 
-### Install the complete base menu
+### Install from the release folder
 
-Start with a working TWiLight installation for your console or flashcart.
-Use the base version specified by the SD Transporter package; the current
-patched theme sources are based on TWiLight Menu++ 27.25.1. The official guides
-explain the platform installation process, but their latest download may be a
-different version from this project's base:
+Each setup folder already contains a complete TWiLight Menu++ 27.25.1
+installation with the SD Transporter files applied on top. You don't need to
+download TWiLight separately.
 
-- [Official 3DS installation guide](https://wiki.ds-homebrew.com/twilightmenu/installing-3ds)
-- [Official DSi installation guide](https://wiki.ds-homebrew.com/twilightmenu/installing-dsi)
-- [Official flashcart installation guide](https://wiki.ds-homebrew.com/twilightmenu/installing-flashcard)
+Close the console software before replacing files. Back up your saves, walkers
+and configuration first. Then open the `Copy to ...` folder for your setup and
+copy its **contents** to the root of the card it names. Merge folders and
+replace files when asked. Don't copy the `Copy to ...` folder itself onto the
+card.
 
-An update containing only our three theme loaders is an overlay, not a complete
-TWiLight installation. Keep the base menu's `main.srldr`, settings program,
-fonts, themes and other required resources.
+Copying over an existing TWiLight installation is fine. Your settings, game
+list and saves are kept.
 
-### Apply the project files last
-
-Close the console software before replacing files. Back up your existing game
-saves, walkers and configuration first. Extract the project archive on the PC,
-then copy the **contents** of its `SD` folder to the relevant card's root. In a
-source-and-build archive this may instead be under `compiled/SD`.
-
-The resulting paths should include:
+After copying, these paths should exist at the card root:
 
 ```text
 /_nds/nds-bootstrap-nightly.nds
@@ -52,10 +89,11 @@ The resulting paths should include:
 /_nds/TWiLightMenu/akmenu.srldr
 /_nds/TWiLightMenu/dsimenu.srldr
 /_nds/TWiLightMenu/r4menu.srldr
+/_nds/TWiLightMenu/settings.srldr
 ```
 
-Do not leave these nested under `/SD/_nds/` or `/compiled/SD/_nds/` on the card.
-Merge the program folders while retaining your saves and existing settings.
+If they ended up under `/Copy to flashcart microSD/_nds/` or similar on the
+card, move the contents up to the root.
 
 | Theme in use | Patched loader |
 | --- | --- |
@@ -63,22 +101,31 @@ Merge the program folders while retaining your saves and existing settings.
 | R4 or Game Boy Color style | `r4menu.srldr` |
 | Acekard/Wood style | `akmenu.srldr` |
 
-Use the files from the same project package. Updating TWiLight or downloading a
-different Nightly afterward can replace the custom files. If you update the
-base menu, reapply a compatible project overlay afterward.
+`settings.srldr` is the stock 27.25.1 settings program with one change: it
+shows the full **SD Transporter** name for the Nightly bootstrap.
+
+Updating TWiLight with its own updater, or downloading a different Nightly
+afterwards, can replace these files. If that happens, copy the release folder
+over again.
+
+If you're applying an overlay-only package to your own TWiLight install
+instead, it must be TWiLight Menu++ **27.25.1**. The patched loaders are
+built against that version.
 
 ### Configure the game
 
-1. Put the HGSS ROM and its existing save on the intended card. For an initial
+1. Put the HGSS ROM and its existing save on the intended card. For a first
    check, use an unmodified dump and a known-good save.
 2. Open the patched TWiLight menu and browse that same storage device.
-3. In TWiLight settings, select **Nightly** for nds-bootstrap. Where a flashcart
-   **Game Loader** choice is offered, use **nds-bootstrap** for this setup.
-4. Highlight HeartGold/SoulSilver, press **Y**, and set **Virtual Pokewalker: On**.
-5. Check for any per-game bootstrap override and choose Nightly or the global
-   default. The patched menu also forces the custom Nightly route when its
-   virtual walker option is active; a stock menu does not provide that routing.
+3. Highlight HeartGold/SoulSilver and press **Y**.
+4. Set **Bootstrap:** to **Nightly**.
+5. Highlight **Virtual Pokewalker: Off** and press **A** so it reads
+   **Virtual Pokewalker: On**.
 6. Launch HGSS normally with its default run mode.
+
+The patched menu also routes the game through the custom Nightly bootstrap
+whenever its Virtual Pokewalker option is on. A stock menu doesn't.
+Where a flashcart **Game Loader** choice is offered, use **nds-bootstrap**.
 
 For the usual save-folder layout:
 
@@ -88,63 +135,134 @@ For the usual save-folder layout:
 /roms/nds/saves/Pokemon HeartGold.walker
 ```
 
-The walker is derived from the **actual save path**, so a different save-folder
-setting can place it elsewhere. Confirm which save HGSS really loaded. Do not
-switch save slots, trainer saves or save locations while a stroll is active.
+The walker is worked out from the **actual save path**, so a different
+save-folder setting can put it somewhere else. Check which save HGSS really
+loaded. Don't switch save slots, trainer saves or save locations while a
+stroll is active.
 
 ### Install a companion
 
-- **3DS:** install `cias/3DS-Pokewalker.cia`, or use
-  `3ds/pokewalker3ds/pokewalker3ds.3dsx` through Homebrew Launcher.
-- **DS/DSi:** run `roms/nds/Pokewalker-NDS.nds` with working SD/DLDI access.
+- **3DS:** run `3ds/pokewalker3ds/pokewalker3ds.3dsx` from the Homebrew
+  Launcher. It can count real steps with the 3DS pedometer. (A CIA isn't
+  included in v1.6.1.)
+- **DS/DSi/3DS:** run `roms/nds/Pokewalker-NDS.nds` from TWiLight, with
+  working SD/DLDI access.
 - **Android/iPhone:** install the matching phone build and use console Wi-Fi
-  sync to receive a Pokémon. A backup export is not a normal active profile.
+  sync to receive a Pokémon. A backup export isn't a normal active profile.
 
-Keep the console and phone builds aligned when updating sync features. Do not
-uninstall a phone app holding an active Pokémon just to resolve an update or
-signing error; return it or preserve its recovery data first.
+Keep the console and phone builds on the same version. Don't uninstall a
+phone app holding an active Pokémon to get around an update or signing error.
+Return it, or preserve its recovery data, first.
+
+### Real HGSS cartridges (DSi/3DS custom firmware)
+
+`roms/nds/Virtual-Pokewalker-Cartridge.nds` runs a real HeartGold/SoulSilver
+cartridge with the virtual walker. It needs a DSi or 3DS in DSi mode with
+access to the console SD card: either custom firmware, or a flashcart such as
+DSpico that can start programs that way.
+
+1. Back up the cartridge save first if you can.
+2. Start the launcher, insert the cartridge when asked, and press **A**.
+3. Check the trainer and partner it shows, then press **A** to launch or
+   **B** to cancel.
+4. Keep the console SD inserted for the whole session.
+
+The cartridge's walker is saved on the console SD as
+`roms/nds/saves/Cartridge-<game code>-<header CRC>.walker`. That name is per
+game edition, not per physical cartridge, so two cartridges of the same
+edition share one walker file. Check the trainer shown before launching.
 
 ## 3. Complete the first stroll
 
-1. In HGSS, open its normal Pokéwalker menu and choose the appropriate send or
-   connection option.
-2. On the actual connection/search screen, hold **SELECT** to activate the
-   virtual walker.
-3. Wait for the exchange, transfer animation and the game's own saving to finish.
-4. Close HGSS before opening the companion. Do not treat a completed animation
-   alone as proof that all game saving has finished.
-5. Open the companion and select the matching `.walker`. Check the trainer ID
+1. In HGSS, open its normal Pokéwalker menu and choose the send or connection
+   option you want.
+2. On the actual connection/search screen, hold **SELECT** to switch on the
+   virtual walker. **SELECT on its own.** See Section 4 before pressing any
+   other button with it.
+3. Wait for the exchange, the transfer animation and the game's own saving to
+   finish.
+4. Close HGSS before opening the companion. A finished animation alone doesn't
+   prove that the game has finished saving.
+5. Open the companion and pick the matching `.walker`. Check the trainer ID
    and partner before earning progress or sending it to a phone.
-6. Before leaving the console companion, press **START — Save and exit**.
-   Wait for saving and verification to finish. A save error requires attention;
-   it is not a successful exit.
+6. Before leaving the companion, press **START — Save and exit**. Wait for
+   saving and verification to finish. A save error needs attention; it is not
+   a successful exit.
 
-The current console update shows saving stages and locks its controls during
-the save. The 3DS app blocks HOME during that operation. Power-off and external
-reset shortcuts cannot be prevented by the companion.
+The console companions show each saving stage and lock their controls while
+saving. The 3DS app also blocks HOME during that time. The companion can't
+prevent power-off or an external reset.
 
-To return: return the Pokémon from the phone first if it owns it, save and exit
-the console companion, then use HGSS's **Return from a Stroll** or **Receive a
-Gift** as appropriate. Hold SELECT during the connection search and wait for
-HGSS to finish its normal saving. Keep the same HGSS save and walker pairing.
+To return: if the phone has the Pokémon, return it to the console first. Save
+and exit the console companion, then use HGSS's **Return from a Stroll** or
+**Receive a Gift** as appropriate. Hold SELECT during the connection search
+and wait for HGSS to finish saving. Keep the same HGSS save and walker pairing.
 
-**Use SELECT alone.** SELECT + LEFT is a virtual-walker reset shortcut.
-HGSS also has its own destructive Pokéwalker reset controls. Do not use reset
-shortcuts as a general troubleshooting step.
+An empty walker (no partner) still earns steps and watts in the companion, but
+Radar, Dowsing and catches need a partner sent from HGSS. From v1.6.1 a wild
+Pokémon no longer joins an empty walker (see Section 7).
 
-## 4. The Virtual Pokewalker option is missing
+## 4. SELECT + LEFT: resetting the virtual walker
+
+The virtual walker has a built-in reset, the same as taking the battery out
+of a real Pokéwalker and starting over.
+
+**How it works:** while HGSS is on its connection/search screen, press
+**SELECT and LEFT together**. The virtual walker is immediately wiped back to
+a brand-new, unregistered walker, the same as deleting the `.walker` file.
+That includes the trainer registration, the partner, caught Pokémon, items,
+watts and step history. It happens once per press; holding the buttons down
+doesn't keep wiping. The wiped walker is written to the `.walker` file just
+like any other change.
+
+**When to use it:**
+
+- The walker belongs to a different trainer or save, and HGSS refuses it.
+- You've deliberately decided to start over with a fresh walker, for example
+  after recovering your Pokémon some other way.
+
+**When not to use it:**
+
+- As a general "try this" step when the game won't connect. If SELECT alone
+  doesn't connect, work through Section 6 instead.
+- While a Pokémon is on a stroll that you want to keep. The partner is lost
+  from the walker, and HGSS won't get it back.
+
+The wipe only listens while HGSS is searching and the walker isn't linked yet,
+so pressing LEFT during normal gameplay is safe. Be careful on the search
+screen, though: if you're holding SELECT to connect, don't touch the D-pad
+until the link starts.
+
+After a wipe, HGSS treats the walker as new and will offer to register it
+again. HGSS also has its own Pokéwalker reset options, separate from this one.
+
+**If you pressed it by accident:** stop. Don't connect again or start a new
+stroll. Before each launch, SD Transporter saves a copy of the walker as it
+was:
+
+```text
+roms/nds/saves/transfers/backups/<game>.walker.prelaunch-XXXXXXXX.bak
+```
+
+Open the companion, go to **Recovery** (Section 8), choose the most recent
+`prelaunch` snapshot from before the wipe, and restore it. Then reopen the
+walker from the file list and check the trainer and partner before playing.
+
+## 5. The Virtual Pokewalker option is missing
 
 Check these in order:
 
-1. Confirm that the selected game is HeartGold or SoulSilver. The option is not
+1. Make sure the selected game is HeartGold or SoulSilver. The option isn't
    offered for Diamond, Pearl, Platinum or Gen V.
-2. Confirm that the loader for the active theme was replaced with our patched
-   file. Replacing `dsimenu.srldr` does not update the R4 or Acekard theme.
+2. Check that the loader for the theme you're using was replaced with the
+   patched file. Replacing `dsimenu.srldr` doesn't update the R4 or Acekard
+   theme.
 3. Check which TWiLight installation actually started. A console SD and a
-   flashcart can each contain their own `_nds/TWiLightMenu` folder.
-4. On DSi/3DS, try the console-SD installation and browse the ROM there.
-5. If the option vanished after an updater ran, reapply the compatible patched
-   menu files.
+   flashcart can each have their own `_nds/TWiLightMenu` folder.
+4. On a DSi/3DS using a flashcart in DSi mode, the option is only offered in
+   B4DS mode. Try the console-SD installation, or a DS-mode flashcart setup.
+5. If the option vanished after an updater ran, copy the release folder over
+   again.
 
 The setting is stored on the selected device at:
 
@@ -161,83 +279,117 @@ VIRTUAL_WALKER = 1
 ROM_PATH = sd:/roms/nds/Pokemon HeartGold.nds
 ```
 
-Renaming or moving the ROM changes that key. Re-enable the option through Y
-after an intentional move. Editing the INI alone does not install a missing
-patch or bypass an unsupported storage route.
+Renaming or moving the ROM changes that key. Turn the option on again
+through Y after a deliberate move. Editing the INI alone doesn't install a
+missing patch or get around an unsupported storage setup.
 
-## 5. The option is on, but HGSS keeps searching
+## 6. The option is on, but HGSS keeps searching
 
-1. Press/hold SELECT **after entering the game's connection screen**.
-2. Check that `nds-bootstrap-nightly.nds` is our modified build. An unrelated
-   upstream Nightly with the same filename does not contain this project's patch.
+1. Press and hold SELECT **after reaching the game's connection screen**.
+2. Check that `nds-bootstrap-nightly.nds` is the SD Transporter build. An
+   upstream Nightly with the same filename doesn't contain the walker.
 3. Launch the game from the patched TWiLight menu through nds-bootstrap. Check
-   the Game Loader setting if you started the game from a flashcart kernel or
+   the Game Loader setting if you started it from a flashcart kernel or
    forwarder.
-4. Keep the game, its save and walker on the same supported filesystem. The
-   launcher refuses a split game/save-device arrangement for this feature.
-5. Check for a phone lease. A checked-out walker is deliberately unavailable
-   to HGSS until it is returned or explicitly recovered.
-6. Check `/_nds/nds-bootstrap/pokewalker-error.txt` if present. It may identify
-   a bad file size, phone lock, missing payload or another preparation failure.
-7. For a ROM hack, compare with an unmodified HGSS dump. Altered IR routines
-   can prevent signature detection; the patch does not assume every hack works.
+4. Keep the game, its save and its walker on the same storage device. The
+   launcher refuses to connect the walker when the game and save are on
+   different devices.
+5. Check for a phone lease. A walker checked out to a phone is deliberately
+   unavailable to HGSS until it's returned or explicitly recovered.
+6. Check `/_nds/nds-bootstrap/pokewalker-error.txt` if it exists. It says why
+   the walker wasn't connected: a bad file size, phone lock, missing payload
+   or another preparation problem.
+7. For a ROM hack, compare with an unmodified HGSS dump. Changed IR routines
+   can stop the patch from finding them; not every hack will work.
 
-An ordinary active `.walker` is exactly **65,536 bytes**. A blank file created
-before first registration is not the same as a registered walker containing a
-Pokémon. Never truncate or pad an existing file to force it to load.
+An active `.walker` is exactly **65,536 bytes**. A blank file created before
+first registration isn't the same as a registered walker with a Pokémon in
+it. Never cut down or pad an existing file to force it to load.
 
-## 6. White screens, missing Nightly version or pauses
+### Real-cartridge launcher messages
+
+| Message | What it means |
+| --- | --- |
+| **Real HGSS cartridge and DSi mode are required.** | The launcher wasn't started in DSi mode, or the inserted card isn't HGSS. |
+| **Pokemon is checked out to a phone…** | Return the Pokémon from the phone first. |
+| **Missing active walker. Recover it in the companion before launching.** | `.bak`/`.tmp` files exist without the active `.walker`. Recover first (Section 8). |
+| **Invalid walker. Use companion Recovery.** | The walker file is damaged or the wrong size. |
+| **Cannot verify the SD sector map.** | Fixed in v1.6.1; this appeared on every launch in earlier builds. If you still see it with v1.6.1, the console SD must be FAT32. |
+| **Cannot verify the SD card identity.** | The console SD couldn't be identified. Reinsert the card and try again. |
+
+## 7. White screens, missing Nightly version, pauses and odd Pokémon
 
 ### TWiLight goes white before the ROM browser
 
-This is a menu/startup problem, before HGSS's virtual walker is running.
-Confirm that the complete base menu and its resources are present, then
-recheck the matched patched theme files and the device being used. Restore a
-known-good menu copy to isolate the issue. Do not delete saves or walkers.
+This is a menu or startup problem, before the walker is running. Make sure
+the whole TWiLight installation from your release folder is present, then
+recheck the patched theme files and the device being used. Restore a
+known-good copy of the menu to narrow it down. Don't delete saves or walkers.
 
-### Nightly says “No version available”
+### Nightly says "No version available"
 
-Check both files at the card root paths:
+Check both files at the card root:
 
 ```text
 /_nds/nds-bootstrap-nightly.nds
 /_nds/nightly-bootstrap.ver
 ```
 
-The version display reads a separate marker file. A missing marker alone does
-not prove the executable is absent, and a displayed version does not prove the
-executable matches it. Recopy both from the same project archive. The bootstrap
-also does not have to appear in the normal ROM browser to be usable.
+The version display reads a separate marker file. A missing marker alone
+doesn't prove the bootstrap is missing, and a displayed version doesn't prove
+the bootstrap matches it. Copy both again from the same release. The
+bootstrap doesn't need to appear in the normal ROM browser to work.
 
 ### HGSS goes white/black after launch
 
-Record whether Release boots while the custom Nightly does not. Check the
-actual Nightly path, game-loader choice, per-game overrides and installed
-package version. A working stock Release is useful diagnostic evidence, but
-does not establish that the custom virtual walker patch is active.
+Note whether Release boots while the custom Nightly doesn't. Check the actual
+Nightly path, game-loader choice, per-game overrides and installed release
+version. A working stock Release is useful evidence, but doesn't show that the
+walker patch is active.
 
 ### The transfer animation briefly pauses
 
-SD reads and verified writes can cause a pause. Allow communication and saving
-to finish rather than immediately resetting. A persistent freeze still needs
-investigation: record the screen, whether music/animation continues, whether
-it occurred before/after SELECT, and whether the game confirmed completion.
-Do not assume a freeze is harmless, or that an SD-speed warning proves its cause.
+SD reads and verified writes can cause a pause. Let communication and saving
+finish rather than resetting straight away. At the end of a session, v1.6.1
+writes all remaining walker changes at once, so a short pause just before
+HGSS says the connection is complete is normal.
 
-If investigating the card, copy the entire card to a PC before filesystem checks
-or formatting. Formatting is not the first troubleshooting step and does not
-repair missing Pokémon data by itself.
+A freeze that doesn't clear still needs looking into. Write down the screen,
+whether music or animation keeps going, whether it happened before or after
+SELECT, and whether the game confirmed completion.
 
-## 7. A Pokémon disappeared, or the companion is empty
+If you're investigating the card, copy the whole card to a PC before any
+filesystem checks or formatting. Formatting isn't a first troubleshooting step,
+and it doesn't bring back missing Pokémon data.
+
+### A caught Pokémon is illegal, or shows PP on an empty move slot
+
+Both were fixed in v1.6.1:
+
+- **Empty move slot with PP.** HGSS creates walker Pokémon with their normal
+  level-up moves, then swaps in the walker's moves without fixing the PP of
+  slots left empty. Real Pokéwalkers do this too. v1.6.1 corrects it in the
+  game while the walker is connected, so empty slots now get 0 PP.
+- **Illegal Pokémon.** Before v1.6.1, an empty walker could have a wild
+  Pokémon "join" it in the companion. HGSS treats a joined partner as an
+  event Pokémon and builds it from walker data the companion never had, so it
+  came back illegal. That feature has been removed.
+
+A partner that joined under an older version is still on the walker and will
+still come back illegal. If you'd rather avoid that, restore a recovery
+snapshot from before the join (Section 8), or return it and release it.
+
+## 8. A Pokémon disappeared, or the companion is empty
 
 **Stop new transfers and preserve the current files first.**
 
-1. Do not start another stroll, in the companion app, force-unlock it,
-   restore a backup walker profile, or recover the walker from a device holding the only remaining copy.
-2. If the app still shows the Pokémon in memory, keep it open. Retry it's save or
-   use its explicit recovery/export controls before closing it.
-3. Copy the affected save folder and `transfers/backups` folder to a PC. Keep
-   every neighbouring file that exists, including:
+1. Don't start another stroll, force-unlock the companion, restore a backup
+   walker profile, or recover the walker from a device that holds the only
+   remaining copy.
+2. If the app still shows the Pokémon in memory, keep it open. Retry its save,
+   or use its recovery/export controls, before closing it.
+3. Copy the affected save folder and its `transfers/backups` folder to a PC.
+   Keep every neighbouring file that exists, including:
 
 ```text
 Game.walker
@@ -252,186 +404,220 @@ Game.walker.session-....receipt
 transfers/backups/...
 ```
 
-4. Confirm that you reopened the same trainer save, storage device and walker
+4. Check that you reopened the same trainer save, storage device and walker
    path. A different folder or save can look like missing progress.
-5. If `.walker` is missing but `.tmp`/`.bak` files remain, **do not launch HGSS
-   again before preserving/recovering them**. The normal ROM launcher can create
-   a blank file when the active filename is absent, obscuring the original state.
-6. Use the recovery controls below. Do not simply rename arbitrary backups into
-   active files or delete ownership records to get past a lock.
+5. If `.walker` is missing but `.tmp`/`.bak` files remain, **don't launch HGSS
+   again until you've preserved or recovered them**. The launcher can create a
+   blank file when the active file is missing, which hides the original state.
+6. Check whether SELECT + LEFT was pressed on the search screen (Section 4).
+   That empties the walker on purpose.
+7. Use the recovery controls below. Don't just rename backups into active
+   files or delete ownership records to get past a lock.
 
-The reported first-watt disappearance has not been reproduced on physical
-hardware. The latest console safeguards reject unexpected partner loss in an
-ordinary companion save, but they do not establish the original cause as fixed.
+**What changed in v1.6.1:** earlier builds had a timing problem on DSi/3DS. If
+HGSS repeated its "connection complete" message while the walker was still
+writing to the SD card, the repeat was ignored. The game could then give up
+on a return after the Pokémon had already left the walker, so it ended up in
+neither place. v1.6.1 answers the repeated message and finishes writing much
+sooner. If you lost a Pokémon this way on an older build, the `prelaunch`
+snapshot from before that session still has it.
 
 ### Recover a missing active file
 
-On the current NDS/3DS companion:
+On the NDS/3DS companion:
 
-1. Rescan `/roms`, then press **SELECT** from the walker file list to open Recovery.
-2. Use **Y** to select the affected walker/history where available.
-3. Press **SELECT** within Recovery to inspect interrupted-save candidates.
-   START also opens this flow when no normal history snapshots are available.
-4. Use **L/R** to inspect candidates and their trainer/pack details.
-5. Press **A** to restore the deliberately selected candidate, then reopen it
-   from the normal file list.
+1. Rescan `/roms`, then press **SELECT** in the walker file list to open
+   Recovery.
+2. Use **Y** to pick the affected walker/history where available.
+3. Press **SELECT** in Recovery to look at interrupted-save candidates.
+   START also opens this flow when there are no normal history snapshots.
+4. Use **L/R** to look through candidates and their trainer/pack details.
+5. Press **A** to restore the candidate you chose, then reopen it from the
+   normal file list.
 
-The candidate types are `.tmp`, `.replace-old`, `.bak` and `.bak.tmp`. A `.tmp`
-may be newer than a `.bak`, but the suffix alone does not prove it is the right
-state. Missing-file recovery refuses an existing active target and does not
-bypass a phone lease. Preserve all candidates until the outcome is confirmed.
-If a blank active file has already been recreated, preserve it too and inspect
-the history-restore flow below; missing-file recovery will not overwrite it.
+The candidate types are `.tmp`, `.replace-old`, `.bak` and `.bak.tmp`. A
+`.tmp` may be newer than a `.bak`, but the suffix alone doesn't prove it's
+the right one. Missing-file recovery won't overwrite an existing active file
+and doesn't get around a phone lease. Keep all candidates until you've
+confirmed the result. If a blank active file has already been recreated, keep
+that too and use the history restore below; missing-file recovery won't
+overwrite it.
 
 ### Restore an older history snapshot
 
 - From companion **Settings**, press **X** for Recovery copies.
-- From the file list, **SELECT** can find histories even when active files are missing.
+- From the file list, **SELECT** finds histories even when active files are
+  missing.
 - On a locked-walker screen, **R** opens Backups.
 - In Recovery, use **Y** to change walker and **L/R** to change snapshot.
-- **START** opens the selected history's restore confirmation; inspect it and
-  confirm with **A**. START has this recovery function inside that browser, not
-  the ordinary “Save and exit” function.
+- **START** opens the restore confirmation for the selected history; check it
+  and confirm with **A**. Inside this browser START restores. It doesn't do
+  the usual "Save and exit".
 
-Restoring history is a rollback, not a merge with the HGSS save or phone. It
-can revoke an outstanding phone session. Restoring a snapshot from before a
-successful game return can also recreate an already-returned Pokémon; use
-recovery only to resolve an actual loss or interrupted operation.
+Restoring history is a rollback, not a merge with the HGSS save or the phone.
+It can cancel an outstanding phone session. Restoring a snapshot from before a
+successful game return can also bring back a Pokémon that was already
+returned, so only use recovery to fix an actual loss or interrupted operation.
 
-History keeps up to **10 recovery snapshots per walker**, not ten total across
-the app. Active data and handoff safety records are separate from that limit.
+History keeps up to **10 recovery snapshots per walker**, not ten in total.
+Active data and handoff safety records don't count towards that limit.
 
-## 8. “Save failed” or unsaved progress
+## 9. "Save failed" or unsaved progress
 
-Keep the companion open and use its retry action. Do not assume that the
-Pokémon visible on screen has reached disk.
+Keep the companion open and use its retry option. Don't assume the Pokémon on
+screen has reached the card.
 
-Check free space, card write protection, and the exact save stage/error. Close
-other tools that might be changing that same file. If the app reports that the
-file changed outside the app, preserve both the on-disk files and any export
-still available in memory before deciding which state to recover.
+Check free space, write protection, and the exact save stage and error. Close
+any other tools that might be changing the same file. If the app says the
+file changed outside the app, keep both the files on the card and any export
+still in memory before deciding which to recover.
 
-The current **Save and exit** path exits only after successful final-file
-verification. Known save errors keep the app open. Use it rather than cutting
-power or relying on an external reset. A backup in the folder is useful recovery
-evidence; it is not by itself proof that the newest active save succeeded.
+| Save stage | What it means |
+| --- | --- |
+| **File changed outside this app** | Something else wrote the walker while the companion had it open. |
+| **Partner preservation check** | The save would have removed or replaced the strolling partner. It was refused, and nothing was written. |
+| **Walker data check** | New in v1.6.1. The walker's mirrored records or a Pokémon in it are malformed. Saving was refused so HGSS never receives broken data. A damaged copy of a mirrored record is repaired automatically; this error means both copies were bad, or a Pokémon is invalid. Preserve the files and use Recovery. |
+| **Writing / Reading / Replacing …** | A card read or write failed. Check the card and retry. |
+
+**Save and exit** only closes after the final file has been verified. Known
+save errors keep the app open. Use it rather than cutting power or using an
+external reset. A backup in the folder is useful for recovery, but doesn't by
+itself prove that the newest save worked.
 
 If caught Pokémon or items disappear after restarting, include whether the
-active `.walker` existed, whether only `.tmp`/`.bak` remained, the exact exit
-method and any save error. Repeatedly catching new rewards can overwrite useful
-older recovery evidence.
+active `.walker` existed, whether only `.tmp`/`.bak` were left, how you exited
+and any save error. Catching more rewards can overwrite useful older recovery
+copies.
 
-## 9. Phone handoff or Wi-Fi problems
+## 10. Phone handoff or Wi-Fi problems
 
 ### Normal handoff
 
 1. Connect both devices to the same local network.
-2. On the console companion, open the intended walker and **Settings → Phone sync**.
-3. Leave that screen open. Enter its current IP address on the phone; the
-   default service port is **30820**. No six-digit pairing code is required.
-4. Choose **Receive Pokemon from console**, or **Return Pokemon** for the return.
-5. Wait for confirmation and verify which device owns the active Pokémon.
+2. On the console companion, open the walker and go to **Settings → Phone
+   sync**.
+3. Leave that screen open. Enter its IP address on the phone; the default
+   port is **30820**. No pairing code is needed.
+4. Choose **Receive Pokemon from console**, or **Return Pokemon** to bring it
+   back.
+5. Wait for confirmation, and check which device has the active Pokémon.
 
-After a successful handoff, the sender's active Pokémon leaves that device.
-Recovery snapshots remain available only through recovery. Do not keep using
-two copies because both screens briefly retained old information.
-If the console is on its locked-walker screen, back out to the file list before
-exiting. Do not force-unlock merely to close the companion.
+After a successful handoff, the sending device no longer has the active
+Pokémon. Recovery snapshots stay available only through Recovery. Don't keep
+using two copies just because both screens briefly showed old information.
+If the console is on its locked-walker screen, back out to the file list
+before exiting. Don't force-unlock just to close the companion.
+
+From v1.6.1 the console checks a returning walker with the same data check the
+companions use before saving. A return containing malformed data is refused,
+and the phone keeps its copy.
 
 For a connection reset or timeout, check the IP address, the console's Phone
 sync screen, the app versions, phone permissions, and guest-network/client
-isolation. A router's 2.4/5 GHz bands can communicate if the router bridges
-them; matching the band alone does not resolve client isolation. No internet
-port forwarding is needed for a normal same-network handoff.
+isolation. A router's 2.4 and 5 GHz bands can talk to each other if the router
+bridges them; matching the band alone doesn't fix client isolation. No
+internet port forwarding is needed for a same-network handoff.
 
-Do not open Wi-Fi setup/scan while returning a Pokémon. Configure networking
+Don't open Wi-Fi setup/scan while returning a Pokémon. Set up the network
 first, leave the scan screen, then open Phone sync. On Android, scroll down to
-Console Wi-Fi sync if it is below the active profile's controls.
+Console Wi-Fi sync if it's below the profile's controls.
 
 ### DS Lite Wi-Fi
 
-The NDS companion's manual Wi-Fi setup screen is specifically enabled for DS
-Lite. It supports compatible open/WEP networks, not WPA-only networks. Hidden
-SSIDs can be entered manually; SSID case and WEP key format matter. Configure
-this before checking a walker out to a phone.
+The NDS companion's manual Wi-Fi setup screen is only enabled for DS Lite. It
+supports open and WEP networks, not WPA-only ones. Hidden SSIDs can be typed
+in; SSID case and WEP key format matter. Set this up before checking a walker
+out to a phone.
 
-The NDS build and native 3DS build use different network stacks. Running the
-NDS app on a newer console does not automatically give it all the native 3DS
-app's Wi-Fi capabilities. If the manual DS Lite screen is absent on DSi/3DS,
-that is not by itself a missing-file error.
+The NDS build and the native 3DS build use different network stacks. Running
+the NDS app on a newer console doesn't give it the 3DS app's Wi-Fi abilities.
+If the manual DS Lite screen is missing on a DSi/3DS, that doesn't mean a file
+is missing.
 
 ### Locked, duplicated or unconfirmed copies
 
-- Retry the same pending transaction/session first. An unconfirmed return
-  keeps the phone copy frozen until the console confirms storage.
-- If both devices appear usable, stop activities and preserve both states.
-  Do not repeatedly send each over the other.
-- If the phone is genuinely unrecoverable, use the console's explicit
-  **Recover/Force unlock** flow. This restores an earlier checkout snapshot
-  and revokes the old phone session. It cannot merge later phone-only progress.
-- If the console's active files were intentionally deleted, use the companion's
-  file-list **Y → matching HGSS destination** return/recovery flow where offered.
-  It still requires the correct destination game under `/roms`. Do not create a
-  new stroll or new active file over a phone-owned Pokémon just to enable sync.
+- Retry the same pending transfer first. An unconfirmed return keeps the
+  phone copy frozen until the console confirms it's stored.
+- If both devices seem usable, stop and preserve both. Don't keep sending each
+  one over the other.
+- If the phone really can't be recovered, use the console's
+  **Recover/Force unlock** flow. This restores the snapshot taken at checkout
+  and cancels the old phone session. It can't merge later progress made only
+  on the phone.
+- If the console's active files were deliberately deleted, use the
+  companion's file-list **Y → matching HGSS destination** return/recovery
+  flow. It still needs the right destination game under `/roms`. Don't create
+  a new stroll or active file over a phone-owned Pokémon just to make sync
+  work.
 
-## 10. Steps or watts do not look right
+## 11. Steps or watts don't look right
 
-- The default timer rate is **one step every ten seconds**. A full group of
-  twenty credited steps normally earns one watt; a partly completed cycle can
-  make the first watt appear sooner.
-- NDS/DSi time-based walking requires the companion to remain open. Sleep can
-  be credited when the open app wakes; time after exiting is not simulated.
-- On the native 3DS app, check the physical-pedometer and timer settings
-  separately. Turning off the timer does not necessarily turn off the pedometer.
+- The default timer rate is **one step every ten seconds**. Every twenty
+  credited steps normally earns one watt; a part-finished group can make the
+  first watt come sooner.
+- NDS/DSi time-based walking needs the companion to stay open. Sleep is
+  counted when the open app wakes up; time after exiting isn't.
+- On the native 3DS app, check the pedometer and timer settings separately.
+  Turning off the timer doesn't necessarily turn off the pedometer.
 - On phones, check the selected profile's step source and motion permissions.
-  Time-based walking is off by default. Background behavior differs by platform.
-- Radar and Dowsing spend watts, while some walking events can award additional
-  rewards. A casual watt/step comparison can therefore differ from the ordinary
-  twenty-step conversion.
+  Time-based walking is off by default. Background behaviour differs by
+  platform.
+- Radar and Dowsing spend watts, and some walking events give extra rewards,
+  so a quick watts-versus-steps comparison won't always match the twenty-step
+  rule.
 - Check current-stroll versus lifetime totals. A normal return to HGSS resets
-  stroll progress; it does not mean lifetime history should disappear.
+  stroll progress; lifetime history shouldn't disappear.
+- An empty walker earns steps and watts, but no Pokémon will join it in
+  v1.6.1. That's intended.
 
-If the issue persists, record the exact app/build, step source, timer rate,
-starting/ending step and watt counters, sleep/exit behavior, and whether any
-activities or reward events occurred.
+If it still looks wrong, note the exact app and build, step source, timer
+rate, starting and ending step and watt counts, sleep/exit behaviour, and any
+activities or reward events.
 
-## 11. Information to include in a support report
+## 12. Information to include in a support report
 
-Provide:
+Please include:
 
-- Console model, flashcart model if applicable, and how you started TWiLight.
-- HGSS ROM language and revision, if known.
-- The project package/build and companion format: NDS, 3DS CIA/3DSX, Android or iPhone.
+- Console model, flashcart model if any, which release folder you used and
+  how you started TWiLight.
+- HGSS ROM language and revision, if known, or the cartridge's game code if
+  using the real-cartridge launcher.
+- The SD Transporter version and companion type: NDS, 3DS (3DSX), Android or
+  iPhone.
 - Active TWiLight theme, selected storage, loader choice and Nightly setting.
-- Exact sequence, screen and message: send, companion save, phone receive/return,
-  Receive a Gift, or Return from a Stroll. Include the exit method used.
-- Whether the partner, caught Pokémon, items or all data are missing, and
-  whether either app still has a copy loaded in memory.
-- Preserved affected files and recovery folders, before new transfers or resets.
+- The exact steps, screen and message: send, companion save, phone
+  receive/return, Receive a Gift or Return from a Stroll. Include how you
+  exited, and whether SELECT + LEFT was pressed.
+- Whether the partner, caught Pokémon, items or everything is missing, and
+  whether either app still has a copy open.
+- The preserved files and recovery folders, copied before any new transfers or
+  resets.
 
 Useful logs, **if present**, on the relevant card:
 
 | File | Purpose |
 | --- | --- |
-| `/_nds/nds-bootstrap/pokewalker-error.txt` | Walker preparation error |
-| `/_nds/nds-bootstrap/pokewalker-status.txt` | Available DS flashcart launch diagnostics |
-| `/NDSBTSRP.LOG` | Bootstrap logging when enabled/generated |
+| `/_nds/nds-bootstrap/pokewalker-error.txt` | Why the walker wasn't connected |
+| `/NDSBTSRP.LOG` | Bootstrap log, when logging is turned on |
 | `/data/pokewalker/save-error.log` | NDS companion save errors |
 | `/data/pokewalker/sync-error.log` | NDS companion sync errors |
-| `/3ds/pokewalker3ds/save-error.log` | Native 3DS companion save errors |
-| `/3ds/pokewalker3ds/sync-error.log` | Native 3DS companion sync errors |
+| `/3ds/pokewalker3ds/save-error.log` | 3DS companion save errors |
+| `/3ds/pokewalker3ds/sync-error.log` | 3DS companion sync errors |
 
-Some logs are written only for particular modes or after an error. Their
-absence alone does not prove that the patch was never loaded. Do not include
-Wi-Fi passwords, private signing keys or complete game ROMs in a public report.
+v1.6.1 no longer writes `pokewalker-status.txt` or forces bootstrap logging on
+DS flashcarts; those were development diagnostics. To get `/NDSBTSRP.LOG`,
+turn on logging in TWiLight's nds-bootstrap settings.
+
+Some logs are only written in certain modes or after an error, so a missing
+log doesn't prove the patch never loaded. Don't include Wi-Fi passwords,
+signing keys or complete game ROMs in a public report.
 
 ## References
 
-Project behavior and recovery controls were checked against the current source
-and `howtouse.txt` on 5 November 2026. General TWiLight installation references
-are linked in Section 2; custom patch restrictions and features in this guide
-belong to SD Transporter rather than stock TWiLight Menu++.
+Project behaviour and recovery controls were checked against the v1.6.1 source
+on 6 November 2026. Patch restrictions and features in this guide belong to SD
+Transporter, not stock TWiLight Menu++.
 
-[SD Transporter project](https://github.com/Shinygati/SD-Transporter) ·
-[TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu) ·
-[nds-bootstrap](https://github.com/DS-Homebrew/nds-bootstrap)
+[[SD Transporter project](https://github.com/Shinygati/SD-Transporter)](https://github.com/Shinygati/SD-Transporter) ·
+[[TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu)](https://github.com/DS-Homebrew/TWiLightMenu) ·
+[[nds-bootstrap](https://github.com/DS-Homebrew/nds-bootstrap)](https://github.com/DS-Homebrew/nds-bootstrap)
